@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voulst: запит про евакуацію</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Запит про евакуацію</h1>
+    <p><small>Навчальний проєкт, а не справжня служба евакуації.</small></p>
+    {% for message in messages %}<article>{{ message }}</article>{% endfor %}
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="button" class="secondary" id="geo">Визначити моє місце</button>
+      <button type="submit">Надіслати запит</button>
+    </form>
+  </main>
+  <script>
+    document.getElementById("geo").onclick = () => {
+      navigator.geolocation.getCurrentPosition(
+        ({ coords }) => {
+          document.getElementById("id_latitude").value = coords.latitude.toFixed(6);
+          document.getElementById("id_longitude").value = coords.longitude.toFixed(6);
+        },
+        () => alert("Не вдалося визначити місце. Введіть координати вручну.")
+      );
+    };
+  </script>
+</body>
+</html>
